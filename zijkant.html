@@ -62,6 +62,8 @@ body.zij #zijTop{background:#0b3047;padding-bottom:6px!important}
 body.zij #zijBot{background:#071f2f}
 /* hint bij de regiokeuze */
 #wkChips:has(button[data-wkc="*"].active)::after{content:"Klik een regio of Zara-locatie aan om alleen die te zien";align-self:center;margin-left:10px;font-size:12px;color:var(--muted);font-style:italic}
+.rleeg{margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:48px 20px;color:var(--muted)}
+.rleeg b{font-size:16px;color:var(--text)}
 /* zijbalk: kopje Beheer */
 .znavlab{display:none}
 body.zij #viewToggle .znavlab{display:block;margin:14px 0 0;padding:8px 12px 4px;color:#70a4b8;font-size:10px;font-weight:800;letter-spacing:1.35px;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.08)}
@@ -1293,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261129-hint'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261129-leeg'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -1630,7 +1632,7 @@ function setCtrls(){
       '<button data-v="bord" class="'+(boardView==='bord'?'active':'')+'">Schuifbord</button>'+
       '<button data-v="balans" class="'+(boardView==='balans'?'active':'')+'">Balans</button>'+
       '<button data-v="voorstellen" class="'+(boardView==='voorstellen'?'active':'')+'">Te bespreken'+(openCount?' ('+openCount+')':'')+'</button>'+'<button data-v="waak" class="'+(boardView==='waak'?'active':'')+'">Waakdienst</button>'+'<button data-v="log" class="'+(boardView==='log'?'active':'')+'">Wijzigingen</button>'+'<div class="znavlab">Beheer</div><button data-v="beheer" class="'+(boardView==='beheer'?'active':'')+'">Monteurs beheren</button>';
-    vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;LOG_FOCUS=null;boardView=b.dataset.v;if(boardView==='week'){rMode='maand';rMaandOff=0;}pick=null;editCell=null;editCells=[];setCtrls();render();};});
+    vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;LOG_FOCUS=null;boardView=b.dataset.v;if(boardView==='week'){rMode='maand';rMaandOff=0;weekSel=[];}pick=null;editCell=null;editCells=[];setCtrls();render();};});
   } else if(role==='G'){vt.classList.remove('hidden');vt.innerHTML=
     '<button data-start="1">Start</button>'+
     '<button data-gv="dag" class="'+(gView==='dag'?'active':'')+'">Dashboard</button>'+
@@ -1646,7 +1648,7 @@ function setCtrls(){
     '<button data-tl="grafiek" class="'+(tlMode==='grafiek'?'active':'')+'">Grafiek</button>'+
     (role==='TT'?'':'<button data-tl="waak" class="'+(tlMode==='waak'?'active':'')+'">Waakdienst</button>')+
     (wdBeheerMag()?'<div class="znavlab">Beheer</div><button data-tl="beheer" class="'+(tlMode==='beheer'?'active':'')+'">Monteurs beheren</button>':'');
-    vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;tlMode=b.dataset.tl;if(tlMode==='week'){weekStart=curDay>=7?7:0;rMode='maand';rMaandOff=0;}setCtrls();render();};});
+    vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;tlMode=b.dataset.tl;if(tlMode==='week'){weekStart=curDay>=7?7:0;rMode='maand';rMaandOff=0;weekSel=[];}setCtrls();render();};});
   } else if(role==='UV'){vt.classList.remove('hidden');vt.innerHTML=
     '<button data-start="1">Start</button><button data-uv="rooster">Mijn rooster</button>';
     vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;uvView=b.dataset.uv;setCtrls();render();};});
@@ -4385,8 +4387,11 @@ function weekCols(){return columns().filter(function(c){return rAlleRegios()||c.
 function viewWeek(){
   var wcols=weekCols();
   weekSel=weekSel.filter(function(k){return wcols.some(function(c){return c.key===k;});});
-  if(!weekSel.length){weekSel=wcols.map(function(c){return c.key;});}
   var selCols=wcols.filter(function(c){return weekSel.indexOf(c.key)>=0;});
+  if(!selCols.length&&(rMode==='week'||rMode==='maand'||rMode==='monteur')){
+    var hc='<h2>Rooster</h2>'+rModeKnoppen()+'<div class="ctrl" id="wkChips" style="flex-wrap:wrap"><button data-wkc="*">Alles</button>';
+    wcols.forEach(function(c){hc+='<button data-wkc="'+c.key+'">'+c.naam+'</button>';});
+    return hc+'</div><div class="wd-card rleeg"><b>Klik een regio of Zara-locatie aan voor het rooster</b><span>Kies hierboven een regio of Zara-locatie. Of kies Alles om iedereen te zien.</span></div>';}
   var memberIds=[],benTot=0;
   selCols.forEach(function(c){benTot+=c.benodigd;c.members.forEach(function(id){if(memberIds.indexOf(id)<0)memberIds.push(id);});});
   var multi=selCols.length>1, alles=selCols.length===wcols.length&&multi;
@@ -4890,7 +4895,7 @@ function wireWeek(){
     if(k==='*'){weekSel=wc.map(function(c){return c.key;});}
     else{var isAlles=wc.length>1&&wc.every(function(c){return weekSel.indexOf(c.key)>=0;});
       if(isAlles)weekSel=[k];   // vanuit Alles: meteen alleen die regio, niets eerst wegklikken
-      else{var i=weekSel.indexOf(k);if(i>=0){weekSel.splice(i,1);if(!weekSel.length)weekSel=wc.map(function(c){return c.key;});}else weekSel.push(k);}}
+      else{var i=weekSel.indexOf(k);if(i>=0){weekSel.splice(i,1);}else weekSel.push(k);}}
     leeg();render();};});
 
   /* ---- slepen over meerdere cellen: rechthoek tussen ankercel en cel onder de muis ---- */
