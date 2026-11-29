@@ -78,14 +78,18 @@ body.zij #viewToggle .znavlab{display:block;margin:14px 0 0;padding:8px 12px 4px
 .wk-bar{display:block;height:4px;width:52px;margin:4px auto 0;border-radius:5px;background:var(--surface-1);overflow:hidden}
 .wk-bar i{display:block;height:100%;border-radius:5px}
 body.zij .chart .bars>div>div,body.zij .chart .bar{border-radius:7px 7px 0 0}
-.rmn table{border-collapse:separate!important;border-spacing:0}
-.rmn thead th{font-size:11px!important;padding:6px 0!important;background:var(--surface);position:sticky;top:var(--barh,0px);z-index:2}
+.rmn{overflow:auto;max-height:calc(100vh - 230px);border:1px solid #dfe8ed;border-radius:14px;background:#fff}
+.rmn table{border-collapse:separate!important;border-spacing:0;table-layout:fixed!important;width:calc(210px + var(--nd,35)*42px)!important;min-width:100%}
+.rmn thead th:first-child,.rmn tbody td:first-child{position:sticky;left:0;z-index:4;background:#fff;box-shadow:1px 0 0 #edf1f3}
+.rmn thead th:first-child{z-index:7;font-size:12px!important;color:#6d8290;padding-left:16px!important}
+.rmn tbody td:first-child{padding:6px 12px 6px 14px!important}
+.rmn thead th{font-size:13px!important;padding:8px 0!important;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #dfe8ed;line-height:1.25}
 .rmn tbody tr:hover td{background:#fbfdfe}
-.rmn tbody td{border-bottom:1px solid #edf1f3;height:40px}
-.rmn td[style*="border-right:2px"],.rmn th[style*="border-right:2px"]{border-right:2px solid #9fb0ba!important}
-.rmn td.rmn-ms{border-left:2px solid #304f61}
-.rmn td>div[data-k]{height:28px;max-width:34px;margin:auto;border-radius:7px!important;display:grid;place-items:center;font-size:10px!important;font-weight:800;opacity:1!important;padding:0!important;line-height:1}
-.rmn td>div[data-k] span{font-size:7px!important;opacity:.7}
+.rmn tbody td{border-bottom:1px solid #edf1f3;height:52px}
+.rmn td[style*="border-right:2px"],.rmn th[style*="border-right:2px"]{border-right:2px solid #aebcc5!important}
+.rmn td.rmn-ms,.rmn th.rmn-ms{border-left:2px solid #304f61}
+.rmn td>div[data-k]{height:36px;width:32px;max-width:none;margin:auto;border-radius:9px!important;display:grid;place-items:center;font-size:12px!important;font-weight:800;opacity:1!important;padding:0!important;line-height:1}
+.rmn td>div[data-k] span{font-size:8px!important;opacity:.75}
 .rmn div[data-k="-"]{background:#f4f3ef!important;color:#aaa9a3!important}
 .rmn div[data-k="D"]{background:#e3f2fb!important;color:#176b9b!important}
 .rmn div[data-k="DV"]{background:#fff0d9!important;color:#a86616!important}
@@ -1287,7 +1291,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261129-rotterdam3'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261129-maand2'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -4772,12 +4776,12 @@ function viewRoosterMaand(wcols,alles,monteurs){
   if(rZoek.trim())h+='<p class="sub" style="margin:-6px 0 8px">Zoeken in alle gebieden: '+monteurs.length+' monteur'+(monteurs.length===1?'':'s')+' gevonden.</p>';
   if(!data.loaded)h+='<p class="sub">Rooster van '+mnL[mo]+' wordt geladen…</p>';
   var kort={dagvroeg:'DV',dag:'D',waak:'W',sw:'S',nacht:'N',cursus:'O',project:'P'};var afwK={ziek:'Z',verlof:'V',nb:'NB',garage:'G',pech:'AP',banden:'BW',comp:'C',cursus:'O',project:'P'};
-  h+='<div class="rmaand'+(rMaandNieuw?' rmn':'')+'"><table style="border-collapse:collapse;font-size:13px;width:100%;table-layout:fixed"><thead><tr><th style="text-align:left;padding:3px 8px;width:'+(rMaandNieuw?200:150)+'px">Monteur</th>';
+  h+='<div class="rmaand'+(rMaandNieuw?' rmn':'')+'" style="--nd:'+nT+'"><table style="border-collapse:collapse;font-size:13px;width:100%;table-layout:fixed"><thead><tr><th style="text-align:left;padding:3px 8px;width:'+(rMaandNieuw?210:150)+'px">Monteur</th>';
   for(var q0=0;q0<nT;q0++){var dt=dOp(q0),d=dt.getDate(),we=(dt.getDay()===0||dt.getDay()===6),isNu=fmtIsoD(dt)===fmtIsoD(nu);
     h+='<th '+(kanEd?'onclick="mKiesKolom(\''+fmtIsoD(dt)+'\')" title="hele dag selecteren" ':'')+'style="'+(dt.getDay()===0?'border-right:2px solid var(--muted);':'')+'padding:2px 0;cursor:'+(kanEd?'pointer':'default')+';font-weight:'+(isNu?'700':'400')+';color:'+(isNu?'var(--accent)':we?'var(--muted)':'var(--text)')+(isNu?';background:var(--accent-bg);border-radius:6px 6px 0 0;box-shadow:inset 0 -2px 0 var(--accent)':'')+'">'+d+'<div style="font-size:11px;color:'+(isNu?'var(--accent)':'var(--muted)')+'">'+wk[dt.getDay()]+'</div>'+((d===1||q0===0)?'<div style="font-size:10px;color:var(--muted)">'+mnL[dt.getMonth()].slice(0,3)+'</div>':'')+'</th>';}
   h+='</tr></thead><tbody>';
   monteurs.forEach(function(m,ri){
-    h+='<tr><td '+(kanEd?'onclick="mKiesRij(\''+m.id+'\')" title="hele maand selecteren" ':'')+'style="padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:'+(kanEd?'pointer':'default')+'">'+(rMaandNieuw?'<div class="mrow">'+mAvatar(m,1)+'<b>'+mLabel(m)+'</b></div>':mLabel(m))+'</td>';
+    h+='<tr><td '+(kanEd?'onclick="mKiesRij(\''+m.id+'\')" title="hele maand selecteren" ':'')+'style="padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:'+(kanEd?'pointer':'default')+'">'+(rMaandNieuw?'<div class="mrow">'+mAvatar(m)+'<div><b>'+mLabel(m)+'</b><small>'+esc(((LOCMAP[m.base]||{}).type==='regio'?'Regio ':'')+((LOCMAP[m.base]||{}).naam||m.base))+'</small></div></div>':mLabel(m))+'</td>';
     function stU(dd){var ix=uvIdxVan(dd),lv=ix>=0&&ix<=13&&m.roster[ix]!==undefined;if(lv)return{st:m.roster[ix],u:m.uren&&m.uren[ix]||0};var ee=(data.d[m.naam]||{})[fmtIsoD(dd)];return{st:ee?ee.st:'vrij',u:ee?ee.u:0};}
     for(var q1=0;q1<nT;q1++){
       var dt=dOp(q1),d=dt.getDate(),iso=fmtIsoD(dt),idx=uvIdxVan(dt),su=stU(dt),st=su.st,u=su.u;
