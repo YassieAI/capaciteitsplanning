@@ -1291,7 +1291,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261129-maand2'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261129-alles'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -4383,7 +4383,7 @@ function weekCols(){return columns().filter(function(c){return rAlleRegios()||c.
 function viewWeek(){
   var wcols=weekCols();
   weekSel=weekSel.filter(function(k){return wcols.some(function(c){return c.key===k;});});
-  if(!weekSel.length){var eig=wcols.filter(function(c){return c.members.some(inScopeId);})[0];weekSel=[(eig||wcols[0]).key];}
+  if(!weekSel.length){weekSel=wcols.map(function(c){return c.key;});}
   var selCols=wcols.filter(function(c){return weekSel.indexOf(c.key)>=0;});
   var memberIds=[],benTot=0;
   selCols.forEach(function(c){benTot+=c.benodigd;c.members.forEach(function(id){if(memberIds.indexOf(id)<0)memberIds.push(id);});});
@@ -4886,7 +4886,9 @@ function wireWeek(){
   document.querySelectorAll('[data-wkc]').forEach(function(b){b.onclick=function(){
     var k=b.dataset.wkc,wc=weekCols();
     if(k==='*'){weekSel=wc.map(function(c){return c.key;});}
-    else{var i=weekSel.indexOf(k);if(i>=0){if(weekSel.length>1)weekSel.splice(i,1);}else weekSel.push(k);}
+    else{var isAlles=wc.length>1&&wc.every(function(c){return weekSel.indexOf(c.key)>=0;});
+      if(isAlles)weekSel=[k];   // vanuit Alles: meteen alleen die regio, niets eerst wegklikken
+      else{var i=weekSel.indexOf(k);if(i>=0){weekSel.splice(i,1);if(!weekSel.length)weekSel=wc.map(function(c){return c.key;});}else weekSel.push(k);}}
     leeg();render();};});
 
   /* ---- slepen over meerdere cellen: rechthoek tussen ankercel en cel onder de muis ---- */
