@@ -1295,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261129-leeg'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261208-zarav5'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -5643,13 +5643,18 @@ function wdStartTxt(f){return wdMetJaar(f.start.j,function(){return 'week '+wdNr
 function wdNogNiet(ini,k){var f=WD_FLEX.filter(function(x){return x.ini===ini&&x.start;})[0];if(!f)return false;
   return WD_JAAR<f.start.j||(WD_JAAR===f.start.j&&k<f.start.k);}
 function wdNogNietTxt(ini){var f=WD_FLEX.filter(function(x){return x.ini===ini&&x.start;})[0];return 'Nog niet gestart: '+ini+' begint in '+(f?wdStartTxt(f):'een later jaar');}
-var WD_ZA_PINS_POULE={2027:[["KHA02", "RESO02", "THTE02", "DAPR04", "HEVI01", "KHA02", "FRSC02", "THTE02", "DAPR04", "HEVI01", "KHA02", "FRSC02", "THTE02", "DAPR04", "HEVI01", "KHA02", "FRSC02", "THTE02", "DAPR04", "HEVI01", "KHA02", "FRSC02", "THTE02", "DAPR04", "HEVI01", "KHA02", "Z01", "Z02", "THTE02", "ADKH01", "ERMI03", "RESO02", "FRSC02", "KHA02", "Z01", "Z02", "HEVI01", "ADKH01", "ERMI03", "KHA02", "THTE02", "DAPR04", "Z01", "Z02", "HEVI01", "ADKH01", "ERMI03", "KHA02", "THTE02", "DAPR04", "Z01", "Z02"], [null, null, "ARBR01", "JUGR01", "PAVE01", "ROMS", "ARBR01", "RESO02", "JUGR01", "PAVE01", "ROMS", "ARBR01", "RESO02", "JUGR01", "PAVE01", "ROMS", "ARBR01", "RESO02", "JUGR01", "PAVE01", "ROMS", "ARBR01", "RESO02", "JUGR01", "PAVE01", "ROMS", "FRSC02", "Z03", "LAHA02", "HEVI01", "DAPR04", "ROMS", "PAVE01", "ARBR01", "LAHA02", "JUGR01", "Z03", "ROMS", "PAVE01", "FRSC02", "ARBR01", "RESO02", "LAHA02", "JUGR01", "Z03", "ROMS", "PAVE01", "FRSC02", "ARBR01", "RESO02", "LAHA02", "JUGR01"]]}; // week 1 (1-7 jan): alleen RESO02, vanaf week 2 twee monteurs (feedback Teamleider Zara 25-11-2026)
-var WD_ZA_NIEUW=['ERMI03','ADKH01','Z02','ARBR01','LAHA02']; // nieuw in de waakdienst: nooit twee van hen samen in één week (Teamleider Zara)
+var WD_ZA_PINS_POULE={2027:[["KHA02", "RESO02", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "ADKH01", "ERMI03", "Z02", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "ADKH01", "ERMI03", "Z02", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "ADKH01", "ERMI03", "Z02", "THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "ADKH01"], [null, null, "ARBR01", "JUGR01", "PAVE01", "FRSC02", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "Z01", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "Z03", "LAHA02", "Z01", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "Z03", "LAHA02", "Z01", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "Z03", "LAHA02", "Z01", "RESO02"]]}; // Zara waakdienst 2027 versie 5 (Teamleider Zara, dec 2026), een op een: slot 1 = groep AZ (Amsterdam + Zwolle), slot 2 = groep RT (Rotterdam + Arnhem). Week 1 (1-7 jan): alleen RESO02
+var WD_ZA_NIEUW=[]; // versie 5: de regel 'nieuwe monteurs nooit samen' vervalt (ERMI03 en ARBR01 staan in versie 5 samen)
+var WD_ZA_NIEUW_OUD=['ERMI03','ADKH01','Z02','ARBR01','LAHA02']; // nieuw in de waakdienst: nooit twee van hen samen in één week (Teamleider Zara)
 function wdZaNieuw(x,j){return (j||WD_KJ)===2027&&WD_ZA_NIEUW.indexOf(x)>=0;} // alleen in 2027; vanaf 2028 mogen ze samen
 function wdZaPinsNu(){return WD_ZA_PINS_POULE;}
 function wdZaBeginKnop(){return '';}
 WD_ZA_PINS_POULE[2026]=(function(){var q={39:'ROMS',40:'RESO02',41:'KHA02',42:'KHA02',43:'FRSC02',44:'THTE02',45:'DAPR04',46:'HEVI01',47:'PAVE01',48:'JUGR01',49:'ROMS',50:'FRSC02',51:'GAAL'},a=[],b=[];Object.keys(q).forEach(function(k){a[+k]=q[k];b[+k]=null;});return [a,b];})(); // echte Zara-waakdiensten Q4 2026 (FF Q4 2026): vr 2 okt t/m do 24 dec; GAAL = Gabriël Alladin (niet in de Zara-pool)
-var WD_ZA_KOPPELS=[["Z01", "LAHA02"], ["Z02", "JUGR01"], ["HEVI01", "Z03"], ["ADKH01", "ROMS"], ["ERMI03", "PAVE01"], ["KHA02", "FRSC02"], ["THTE02", "ARBR01"], ["DAPR04", "RESO02"]]; // twee poules: Zara Amsterdam + overige, vaste koppels vanaf week 29; nooit twee nieuwe monteurs in één koppel
+var WD_ZA_KOPPELS=[["ROMS", "Z01"], ["ADKH01", "RESO02"], ["ERMI03", "ARBR01"], ["Z02", "JUGR01"], ["THTE02", "PAVE01"], ["DAPR04", "FRSC02"], ["HEVI01", "Z03"], ["KHA02", "LAHA02"]]; // vaste koppels vanaf week 26 van 2027 (versie 5), elk koppel om de 8 weken: [groep AZ, groep RT]
+var WD_ZA_GROEP={AZ:["THTE02", "DAPR04", "HEVI01", "KHA02", "ROMS", "ADKH01", "ERMI03", "Z02", null, null],RT:["Z01", "RESO02", "ARBR01", "JUGR01", "PAVE01", "FRSC02", "Z03", "LAHA02"]}; // twee groepen (versie 5): AZ = Amsterdam + Zwolle, RT = Rotterdam + Arnhem; John Mak (JOMA02) en Aslan Ergul (ASER01) zitten in RT
+var WD_ZA_GNAAM={AZ:'Groep AZ (Amsterdam + Zwolle)',RT:'Groep RT (Rotterdam + Arnhem)'};
+function wdZaGroep(x){x=({JOMA02:'Z01',MAKH02:'Z02',ASER01:'Z03'})[x]||x;return WD_ZA_GROEP.RT.indexOf(x)>=0?'RT':'AZ';}
+function wdZaAZ(x){return wdZaGroep(x)==='AZ';}
 var WD_ZA_VNAAM={poule:'Twee poules, vaste koppels'};
 var WD_ZA_V='poule'; // vastgesteld 23-11-2026: twee poules (Zara Amsterdam + overige), vaste koppels om de 8 weken
 var WD_ZA_PIN=WD_ZA_PINS_POULE; // Zara: 2 monteurs per week, één uit poule Zara Amsterdam en één uit poule overige. 2027 loopt van vr 25 dec 2026 (k=0, echte dienst) t/m do 23 dec 2027; week 52 (24 dec 2027) is k=0 van 2028.
@@ -5678,10 +5683,10 @@ function wdZaMaak(carry,rplan){
         if(owe[i]){var t=owe[i];delete owe[i];var tm=WD_ZPOOL.some(function(z){return z.ini===t;});if(tm&&rw.indexOf(t)<0&&rw.indexOf(WD_ZA_ALIAS[t])<0&&wk.indexOf(t)<0&&k-last[t]>=6)i=t;} // terugruil: wie eerder overnam krijgt nu deze beurt terug
         var ok=function(x){var m=WD_ZPOOL.filter(function(z){return z.ini===x;})[0];return m&&rw.indexOf(x)<0&&rw.indexOf(WD_ZA_ALIAS[x])<0&&!(m.start&&(WD_KJ<m.start.j||(WD_KJ===m.start.j&&k<m.start.k)))&&wk.indexOf(x)<0&&!(wdZaNieuw(x)&&wk.some(wdZaNieuw));};
         if(!ok(i)){ // koppelgenoot er niet (uit dienst of nog niet gestart): wie uit dezelfde poule het langst geen dienst had valt in
-          var ams=/amsterdam/i.test(wdZaTeam(i)),bi=null,bs=1e9,ci=WD_ZA_KOPPELS.map(function(q,qi){return q.indexOf(i)>=0?-1:qi;}),nu=((ab-2)%8+8)%8;
+          var ams=wdZaAZ(i),bi=null,bs=1e9,ci=WD_ZA_KOPPELS.map(function(q,qi){return q.indexOf(i)>=0?-1:qi;}),nu=((ab-2)%8+8)%8;
           var kix=function(x){for(var q=0;q<8;q++)if(WD_ZA_KOPPELS[q].indexOf(x)>=0)return q;return -1;};
           [true,false].forEach(function(zelfde){if(bi)return;WD_ZPOOL.forEach(function(m){var x=m.ini,g=k-last[x],q=kix(x),d=q<0?99:(q-nu+8)%8;
-            if(!ok(x)||g<6||d<1||d>2||(/amsterdam/i.test(wdZaTeam(x))===ams)!==zelfde)return; // invaller: koppel dat 1 of 2 weken later aan de beurt is (dan zit er ook minimaal 5 volle weken tussen zijn vorige en zijn volgende dienst); de vervangene neemt die latere beurt over
+            if(!ok(x)||g<6||d<1||d>2||(wdZaAZ(x)===ams)!==zelfde)return; // invaller: koppel dat 1 of 2 weken later aan de beurt is (dan zit er ook minimaal 5 volle weken tussen zijn vorige en zijn volgende dienst); de vervangene neemt die latere beurt over
             var sc=n[x]*100-g;if(sc<bs){bs=sc;bi=x;}});});
           if(!bi)WD_ZPOOL.forEach(function(m){var g=k-last[m.ini];if(ok(m.ini)&&-g<bs){bs=-g;bi=m.ini;}});
           if(bi&&WD_ZPOOL.some(function(z){return z.ini===i;}))owe[bi]=i; // ruil: bi neemt nu over, i neemt bij bi's volgende beurt terug
@@ -6245,23 +6250,29 @@ function wdExcelMaak(){
     zr('Zara-waakdienst '+jaren.join(' en '),{bold:true,size:16,kl:'1F3864'});
     zr('Export uit de Capaciteitsplanning-tool op '+dd(new Date())+' voor Teamleider Zara. Alleen de Zara-waakdienst.',{italic:true,kl:'595959'});ur++;
     zr('Tabbladen',{bold:true,size:12,kl:'1F3864'});
-    ['Jaarrooster: per week wie de Zara-waakdienst draait, met feestdagen.','Ritme: per monteur, geordend per Zara-locatie, in welke weken hij dienst heeft (Za) en hoeveel diensten in totaal.','Per monteur: alle diensten van één monteur onder elkaar.'].forEach(function(t){zr(t);});ur++;
+    ['Jaarrooster: per week wie de Zara-waakdienst draait, met feestdagen.','Ritme: per monteur, geordend per groep (AZ en RT), in welke weken hij dienst heeft (Za) en hoeveel diensten in totaal.','Per monteur: alle diensten van één monteur onder elkaar.'].forEach(function(t){zr(t);});ur++;
     zr('Spelregels',{bold:true,size:12,kl:'1F3864'});
-    ['Twee poules (Zara Amsterdam en overige locaties) met vaste koppels; elk koppel heeft om de 8 weken dienst. Tussen twee diensten van dezelfde persoon zitten minimaal 5 volle weken, ook bij een vervanging door een regio-waakdienst of ruil. Alleen in week 1 t/m 13 van 2027 zijn er te weinig monteurs (een deel start pas in Q2 of Q3), daar zijn het er 4. Week 1 heeft één monteur, vanaf week 2 zijn het er twee.','In 2027 draaien de nieuwe monteurs in de waakdienst (ERMI03, ADKH01, MAKH02, ARBR01 en LAHA02) nooit samen: er staat altijd een ervaren monteur naast. Vanaf 2028 mag dat wel.','Feestdagen en kerst worden om de beurt verdeeld; het saldo loopt door naar het volgende jaar.','Nieuwe Zara-monteurs draaien mee vanaf hun startweek.'].forEach(function(t){zr(t);});
+    ['Rooster 2027 is een op een overgenomen uit Zara waakdienst 2027 versie 5 van de Teamleider Zara.',
+     'Twee groepen: groep AZ (Zara Amsterdam + Zara Zwolle) en groep RT (Zara Rotterdam + Zara Arnhem). Elke week draait er één monteur uit elke groep, dus twee monteurs per week. John Mak (JOMA02) en Aslan Ergul (ASER01) zitten in groep RT.',
+     'Week 1 (vr 1 t/m do 7 jan): alleen RESO02. Week 2 t/m 25: vijf monteurs per groep, vaste koppels om de 5 weken: '+wdZaKopTxt(2,7)+'.',
+     'Vanaf week 26 (Q3): acht monteurs per groep, vaste koppels om de 8 weken: '+WD_ZA_KOPPELS.map(function(q){return q.join(' + ');}).join(', ')+'.',
+     'Nieuw in de Zara-waakdienst vanaf: JOMA02 week 26, ADKH01 week 27, ERMI03 week 28, MAKH02 week 29, ASER01 week 32, LAHA02 week 33. Daardoor draaien RESO02 en ARBR01 in 2027 9 diensten, de anderen 8 en de nieuwe monteurs 3 of 4 (week 1 van 2028 telt mee voor 2028).',
+     'Een waakweek loopt van vrijdagavond 19:00 tot vrijdagochtend 07:00. Ruilen kan in de tool; het blijft binnen dezelfde groep.'].forEach(function(t){zr(t);});
     var zj=wb.addWorksheet('Jaarrooster',{views:[{state:'frozen',ySplit:3,showGridLines:false}]});
     var zjc=zj.getCell(1,1);zjc.value='Zara-waakdienst jaarrooster '+jaren.join(' en ');fnt(zjc,{bold:true,size:14,kl:'1F3864'});
-    kop(zj,3,['Week','Van (vr)','T/m (do)','Feestdag','Zara','Locatie','Woonplaats'],ZK);[7,13,13,30,22,18,30].forEach(function(w,i){zj.getColumn(i+1).width=w;});
+    kop(zj,3,['Week','Van (vr)','T/m (do)','Feestdag','Groep AZ (Amsterdam + Zwolle)','Woont','Groep RT (Rotterdam + Arnhem)','Woont'],ZK);[7,13,13,26,24,18,24,18].forEach(function(w,i){zj.getColumn(i+1).width=w;});
     W.forEach(function(x,n){var l=zaL(x),ms=l.map(function(i){return WD_ZPOOL.filter(function(m){return m.ini===i;})[0]||{ini:i};});
-      var v=[wl(x),dd(x.van),dd(x.tot),x.feest,l.join(' + ')||'OPEN',ms.map(function(m){return ZNM[wdZaLoc(m)]||'';}).join(' + '),ms.map(function(m){return m.woon||'';}).join(' + ')];
-      v.forEach(function(val,i){var cc=zj.getCell(4+n,i+1);cc.value=val;cc.border=rand;fnt(cc,{bold:i===4,kl:i===4?(val==='OPEN'?'C00000':'5B3A8C'):'000000'});if(x.feest)vul(cc,'D9D9D9');if(val==='OPEN')vul(cc,'F8CBAD');cc.alignment={horizontal:i>=3?'left':'center'};});});
+      var gA=ms.filter(function(m){return wdZaAZ(m.ini);})[0],gR=ms.filter(function(m){return !wdZaAZ(m.ini);})[0];
+      var v=[wl(x),dd(x.van),dd(x.tot),x.feest,gA?gA.ini:'-',gA?gA.woon||'':'',gR?gR.ini:'-',gR?gR.woon||'':''];
+      v.forEach(function(val,i){var cc=zj.getCell(4+n,i+1);cc.value=val;cc.border=rand;fnt(cc,{bold:i===4||i===6,kl:i===4||i===6?(val==='OPEN'?'C00000':'5B3A8C'):'000000'});if(x.feest)vul(cc,'D9D9D9');if(val==='OPEN')vul(cc,'F8CBAD');cc.alignment={horizontal:i>=3?'left':'center'};});});
   }
   var zs=wb.addWorksheet(alleenZa?'Ritme':'Zara',{views:[{state:'frozen',xSplit:2,ySplit:3,showGridLines:false}]});
-  var zc=zs.getCell(1,1);zc.value='Zara-waakdienst '+jaren.join(' en ')+' · per locatie';fnt(zc,{bold:true,size:14,kl:'1F3864'});
+  var zc=zs.getCell(1,1);zc.value='Zara-waakdienst '+jaren.join(' en ')+' · ritme per groep';fnt(zc,{bold:true,size:14,kl:'1F3864'});
   kop(zs,3,['Monteur','Woont'].concat(W.map(wl)).concat(['Diensten','Feestdag-weken']),ZK);zs.getColumn(1).width=11;zs.getColumn(2).width=16;for(var t=0;t<NT;t++)zs.getColumn(3+t).width=3.6;zs.getColumn(3+NT).width=9;zs.getColumn(4+NT).width=9;
   var zrij=4,PER={};
-  Object.keys(ZNM).forEach(function(l){
-    var gr=wdZaTrap(WD_ZPOOL.filter(function(m){return wdZaLoc(m)===l;}));if(!gr.length)return;
-    var g=zs.getCell(zrij,1);g.value=ZNM[l]+' · '+gr.length+' monteur'+(gr.length===1?'':'s');fnt(g,{bold:true,kl:'FFFFFF'});for(var q=1;q<=4+NT;q++)vul(zs.getCell(zrij,q),'8E5BD1');zrij++;var r0=zrij;
+  ['AZ','RT'].forEach(function(l){
+    var gr=wdZaGrLeden(l);if(!gr.length)return;
+    var g=zs.getCell(zrij,1);g.value=WD_ZA_GNAAM[l]+' · '+gr.length+' monteur'+(gr.length===1?'':'s');fnt(g,{bold:true,kl:'FFFFFF'});for(var q=1;q<=4+NT;q++)vul(zs.getCell(zrij,q),'8E5BD1');zrij++;var r0=zrij;
     gr.forEach(function(m){var i=m.ini,n=0,fe=0;var c=zs.getCell(zrij,1);c.value=i+(m.nieuw?' (nieuw)':'');fnt(c,{bold:true});c.border=rand;var c2=zs.getCell(zrij,2);c2.value=m.woon||'';fnt(c2,{size:9});c2.border=rand;
       for(var t=0;t<NT;t++){var cc=zs.getCell(zrij,3+t);cc.border=rand;if(zaL(W[t]).indexOf(i)>=0){n++;if(W[t].feest)fe++;(PER[i]=PER[i]||[]).push(W[t]);cc.value='Za';vul(cc,W[t].feest?'7F7F7F':'8E5BD1');fnt(cc,{bold:true,size:8,kl:'FFFFFF'});cc.alignment={horizontal:'center'};if(W[t].feest)cc.note=W[t].feest;}}
       [n,fe].forEach(function(v,k){var cx=zs.getCell(zrij,3+NT+k);cx.value=v;fnt(cx,{bold:true});vul(cx,'F2F2F2');cx.border=rand;cx.alignment={horizontal:'center'};});zrij++;});
@@ -6272,9 +6283,9 @@ function wdExcelMaak(){
   if(alleenZa){
     var zp=wb.addWorksheet('Per monteur',{views:[{state:'frozen',ySplit:3,showGridLines:false}]});
     var zpc=zp.getCell(1,1);zpc.value='Zara-waakdienst per monteur';fnt(zpc,{bold:true,size:14,kl:'1F3864'});
-    kop(zp,3,['Monteur','Naam','Locatie','Week','Van (vr)','T/m (do)','Feestdag'],ZK);[11,24,18,7,13,13,30].forEach(function(w,i){zp.getColumn(i+1).width=w;});
-    var pr=4;Object.keys(ZNM).forEach(function(l){WD_ZPOOL.filter(function(m){return wdZaLoc(m)===l;}).sort(function(a,b){return a.ini<b.ini?-1:1;}).forEach(function(m){
-      (PER[m.ini]||[]).forEach(function(x,k){[k?'':m.ini,k?'':(wdNaam(m.ini)===m.ini?'':wdNaam(m.ini)),k?'':ZNM[l],wl(x),dd(x.van),dd(x.tot),x.feest].forEach(function(val,i){var cc=zp.getCell(pr,i+1);cc.value=val;cc.border=rand;fnt(cc,{bold:i===0});if(x.feest)vul(cc,'D9D9D9');});pr++;});
+    kop(zp,3,['Monteur','Naam','Groep','Week','Van (vr)','T/m (do)','Feestdag'],ZK);[11,24,18,7,13,13,30].forEach(function(w,i){zp.getColumn(i+1).width=w;});
+    var pr=4;['AZ','RT'].forEach(function(l){wdZaGrLeden(l).forEach(function(m){
+      (PER[m.ini]||[]).forEach(function(x,k){[k?'':m.ini,k?'':(wdNaam(m.ini)===m.ini?'':wdNaam(m.ini)),k?'':l+' · '+ZNM[wdZaLoc(m)],wl(x),dd(x.van),dd(x.tot),x.feest].forEach(function(val,i){var cc=zp.getCell(pr,i+1);cc.value=val;cc.border=rand;fnt(cc,{bold:i===0});if(x.feest)vul(cc,'D9D9D9');});pr++;});
       if(PER[m.ini])pr++;});});
   }
   wb.eachSheet(function(ws){ws.eachRow(function(r){r.eachCell(function(c){if(typeof c.value==='string')c.value=wdZaCode(c.value);});});});
@@ -6616,14 +6627,15 @@ function wdZaWaarom(c,k,zl){
     var zm=WD_ZPOOL.filter(function(x){return x.ini===ini;})[0]||{};
     h+='<div><b>'+ini+'</b> · stamplaats '+esc(wdZaTeam(ini))+' · woont in '+esc(zm.woon||'?')+' ('+wdZaGeb(ini)+')'+(WD_JAAR<2027?'':' · '+(vk==null?'eerste Zara-dienst dit roosterjaar':'vorige dienst wk '+wdNr(vk)+', '+(k-vk)+' weken geleden'))+'</div>';});
   if(zl.length>1){var a=zl[0],b=zl[1],tz=wdZaTeam(a)===wdZaTeam(b),gz=wdZaGeb(a)===wdZaGeb(b),ok='<span style="color:#1a7f4b;font-weight:600">',nok='<span style="color:#b45309;font-weight:600">';
-    var pl=function(x){return /amsterdam/i.test(wdZaTeam(x))?'Zara Amsterdam':'overige';};if(WD_ZA_V==='poule'&&WD_JAAR>=2027)h+='<div style="margin-top:4px">Poule: '+pl(a)+' + '+pl(b)+(pl(a)===pl(b)?' '+nok+'(zelfde poule)</span>':'')+'</div>';
+    var pl=function(x){return WD_ZA_GNAAM[wdZaGroep(x)];};if(WD_ZA_V==='poule'&&WD_JAAR>=2027)h+='<div style="margin-top:4px">Groep: '+pl(a)+' + '+pl(b)+(pl(a)===pl(b)?' '+nok+'(zelfde groep)</span>':'')+'</div>';
     h+='<div style="margin-top:2px">Stamplaats: '+(tz?nok+'zelfde Zara-locatie</span>':ok+'andere Zara-locatie</span>')+' · Woongebied: '+(gz?nok+'zelfde woongebied</span>':ok+'ander woongebied</span>')+'</div>';
     var kp=WD_ZA_KOPPELS.filter(function(q){return (q[0]===a&&q[1]===b)||(q[0]===b&&q[1]===a);})[0];
-    var reg=WD_ZA_V==='poule'?(kp?'Vast koppel (Zara Amsterdam + overige): dit koppel draait elke 8 weken samen.':(WD_JAAR>2027?'Geen vast koppel deze week: iemand uit het koppel had regio-waakdienst (of is uit dienst), dus is er geruild met een monteur uit dezelfde poule. Die ruil wordt 1 of 2 weken later teruggedraaid, zodat iedereen even vaak draait.':'Nog geen vast koppel: tot week 29 zijn nog niet alle monteurs gestart of heeft iemand regio-waakdienst, dus valt wie het langst geen dienst had in.')+(pl(a)===pl(b)?' In week 1 t/m 13 zijn er maar 4 monteurs in de poule Zara Amsterdam, daarom soms twee uit de poule overige.':'')):WD_ZA_V==='team'?(tz?'Er was geen monteur uit een ander team aan de beurt, dus is gekozen voor een ander woongebied.':(gz?'De tweede komt uit een ander team; een ander woongebied was deze week niet mogelijk binnen het ritme.':'De tweede komt uit een ander team én een ander woongebied.')):(gz?'Er was geen monteur uit een ander woongebied aan de beurt.':'De tweede komt uit een ander woongebied'+(tz?'; het team is wel hetzelfde.':' en ook uit een ander team.'));
+    var reg=WD_ZA_V==='poule'?(kp?'Vast koppel (groep AZ + groep RT): dit koppel draait om de 8 weken samen.':(WD_JAAR===2027&&k<26?'Week 2 t/m 25: vijf monteurs per groep, vaste koppels om de 5 weken (rooster Teamleider Zara, versie 5).':(WD_JAAR>2027?'Geen vast koppel deze week: iemand uit het koppel had regio-waakdienst (of is uit dienst), dus is er geruild met een monteur uit dezelfde poule. Die ruil wordt 1 of 2 weken later teruggedraaid, zodat iedereen even vaak draait.':'Volgens het rooster van de Teamleider Zara (versie 5).'))+(pl(a)===pl(b)?' Let op: twee uit dezelfde groep.':'')):WD_ZA_V==='team'?(tz?'Er was geen monteur uit een ander team aan de beurt, dus is gekozen voor een ander woongebied.':(gz?'De tweede komt uit een ander team; een ander woongebied was deze week niet mogelijk binnen het ritme.':'De tweede komt uit een ander team én een ander woongebied.')):(gz?'Er was geen monteur uit een ander woongebied aan de beurt.':'De tweede komt uit een ander woongebied'+(tz?'; het team is wel hetzelfde.':' en ook uit een ander team.'));
     var vast=WD_JAAR===2027&&k<=1,pv=WD_JAAR>=2027;
     h+='<div class="wd-mut" style="margin-top:2px">'+(vast?'Deze week staat al vast in het gedeelde rooster.':(pv&&WD_ZA_V==='poule'?'':'Beiden zijn aan de beurt in de vaste volgorde (wie het langst geen dienst had). ')+(pv?reg:''))+'</div>';}
   return h+'</div>';
 }
+function wdZaKopTxt(k1,k2){var p=WD_ZA_PINS_POULE[2027],r=[];for(var k=k1;k<k2;k++)r.push(p[0][k]+' + '+p[1][k]);return r.join(', ');}
 function wdZaUitleg(){
   return '<details class="wd-det" style="margin:0 0 10px;padding:8px 12px;border:0.5px solid var(--border-strong);border-radius:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:700">Zo werkt de Zara-waakdienst (kort) · en zo ruil je een dienst</summary>'+
   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px;font-size:13px;line-height:1.5">'+
@@ -6632,11 +6644,10 @@ function wdZaUitleg(){
    '<li>Een waakweek loopt van <b>vrijdagavond 19:00 tot vrijdagochtend 07:00</b>. Week 1 van 2027 is vr 1 jan t/m do 7 jan.</li>'+
    '<li>In 2026 draaide er <b>één</b> Zara-monteur per week, vanaf 2027 zijn het er <b>twee</b>.</li>'+
    '<li>Het gaat <b>om de beurt in een vaste volgorde</b>: wie dienst had gaat achteraan. Nieuwe collega\'s komen vooraan zodra ze beginnen.</li>'+
-   '<li>Twee <b>poules</b>: <b>Zara Amsterdam</b> en <b>overige</b> (Rotterdam, Arnhem, Zwolle). Elke week draait er één uit elke poule.</li>'+
-   '<li><b>Vaste koppels</b>: elke Amsterdam-monteur heeft een vaste partner uit de poule overige, en elk koppel draait <b>om de 8 weken</b>. Dat lukt vanaf week 29: daarvoor zijn nog niet alle monteurs gestart. JOMA02 (Z01) en ASER01 (Z03) doen pas vanaf Q3 (week 27 van 2027) mee in de Zara-waakdienst en zitten tot die tijd nog in de regio-waakdienst, dus valt wie het langst geen dienst had in. Vanaf 2028 lopen de koppels gewoon door; heeft iemand uit een koppel die week regio-waakdienst of is hij uit dienst, dan valt iemand uit dezelfde poule in.</li>'+
-   '<li>Koppels: '+WD_ZA_KOPPELS.map(function(q){return q.join(' + ');}).join(', ')+'.</li>'+
-   '<li>Tussen twee diensten van dezelfde monteur zitten <b>minimaal 5 volle weken</b> (alleen in week 1 t/m 26 van 2027 zijn het er 4, omdat dan een deel van de monteurs nog niet gestart is en JOMA02 en ASER01 pas vanaf Q3 meedoen).</li>'+
-   '<li><b>Nieuw in de waakdienst</b> (ERMI03, ADKH01, MAKH02, ARBR01, LAHA02): alleen in 2027 nooit twee van hen samen, er staat dan altijd een ervaren monteur naast. Vanaf 2028 mogen ze wel samen. Week 1 van 2027 heeft één monteur (RESO02), vanaf week 2 zijn het er twee.</li>'+
+   '<li>Twee <b>groepen</b>: <b>AZ</b> (Amsterdam + Zwolle) en <b>RT</b> (Rotterdam + Arnhem). Elke week draait er één uit elke groep. John Mak (JOMA02) en Aslan Ergul (ASER01) zitten in groep RT.</li>'+
+   '<li><b>Week 1</b> van 2027 heeft één monteur (RESO02). <b>Week 2 t/m 25</b>: vijf monteurs per groep, vaste koppels om de <b>5 weken</b> ('+wdZaKopTxt(2,7)+').</li>'+
+   '<li><b>Vanaf week 26 (Q3)</b>: acht monteurs per groep, vaste koppels om de <b>8 weken</b> ('+WD_ZA_KOPPELS.map(function(q){return q.join(' + ');}).join(', ')+'). Nieuw in de waakdienst vanaf: JOMA02 wk 26, ADKH01 wk 27, ERMI03 wk 28, MAKH02 wk 29, ASER01 wk 32, LAHA02 wk 33.</li>'+
+   '<li>Het rooster 2027 is <b>een op een</b> overgenomen uit Zara waakdienst 2027 versie 5 van de Teamleider Zara. Vanaf 2028 lopen de koppels van 8 weken door; heeft iemand uit een koppel regio-waakdienst of is hij uit dienst, dan valt iemand uit dezelfde groep in.</li>'+
    '<li>Wie vorig jaar een <b>feestdag</b> draaide, krijgt er dit jaar zo min mogelijk.</li>'+
    '<li>Niet in de Zara-waakdienst: '+WD_ZUIT.join(', ')+'.</li></ul></div>'+
   '<div><b>Een dienst ruilen</b><ol style="margin:4px 0 0 18px;padding:0">'+
@@ -6644,7 +6655,7 @@ function wdZaUitleg(){
    '<li>Je ziet wie kan ruilen of overnemen, binnen de regels (5 weken rust).</li>'+
    '<li>Klik op <b>Ruilen</b> of <b>Overnemen</b>: het gaat direct door.</li>'+
    '<li>Op de <b>Kaart</b> blader je per week: de twee Zara-monteurs van die week zijn paars uitgelicht.</li>'+
-   '<li>Met <b>Excel-export</b> download je het Zara-rooster per locatie.</li></ol></div>'+
+   '<li>Met <b>Excel-export</b> download je het Zara-rooster: uitleg, jaarrooster, ritme per groep en per monteur.</li></ol></div>'+
   '</div></details>';
 }
 function wdDirect(){return role==='RD'||isTL();} // waakdienst-ruilen en -overnames gaan direct door (niet meer langs Manager R/D)
@@ -6655,7 +6666,7 @@ function wdVastBalk(){
   var j=WD_JAAR,aangeleverd=!!(WD_COLLEGA.plannen&&WD_COLLEGA.plannen[j])||(j===WD_BASISJAAR&&!!WD_COLLEGA.plan),db=WD_VASTDB[j];
   if(aangeleverd)return '<div class="wd-bron"><span><b>Rooster '+j+' staat vast</b> (aangeleverd rooster). Nieuwe monteurs of andere regels veranderen dit rooster niet; alleen ruilen en overnemen.</span></div>';
   if(db)return '<div class="wd-bron"><span><b>Rooster '+j+' staat vast.</b> Nieuwe monteurs of andere regels veranderen dit rooster niet; alleen ruilen en overnemen.</span>'+(role==='RD'?'<button class="linkbtn" data-wdvastweg="1">Vrijgeven</button>':'')+'</div>';
-  return '<div class="wd-bron"><span>Rooster '+j+' wordt automatisch berekend en kan nog verschuiven als de pool of de regels veranderen.</span>'+(role==='RD'?'<button class="linkbtn" data-wdvast="1">Rooster '+j+' vastzetten</button>':'')+'</div>';
+  return '<div class="wd-bron"><span>Rooster '+j+' wordt automatisch berekend en kan nog verschuiven als de pool of de regels veranderen.'+(j===2027?' <b>De Zara-waakdienst 2027 staat vast</b>: een op een uit versie 5 van de Teamleider Zara.':'')+'</span>'+(role==='RD'?'<button class="linkbtn" data-wdvast="1">Rooster '+j+' vastzetten</button>':'')+'</div>';
 }
 function wdDatabron(){
   return ''; // echte gegevens staan in de tool; het demoblok is niet meer nodig
@@ -7979,12 +7990,13 @@ function wdZaTrap(gr){ // koppelvolgorde, rondgedraaid zodat wie het eerst in he
     var sc=inv*1000+f[0];if(sc<bs){bs=sc;best=g;}}
   return best;
 }
+function wdZaGrLeden(l){var L=WD_ZA_GROEP[l].map(function(i){return WD_ZPOOL.filter(function(m){return m.ini===i;})[0];}).filter(Boolean);WD_ZPOOL.forEach(function(m){if(L.indexOf(m)<0&&wdZaGroep(m.ini)===l)L.push(m);});return L;}
 function wdZaKaart(c){
   var zt=wdZaTel(c.za,c.za2),zdoel=(c.za2&&c.za2.some(Boolean)?2:1)*WD_N/(WD_ZPOOL.length||1),h='';
-  h+='<div class="wd-card" style="margin-top:12px"><div class="wd-ct"><i class="wd-sw" style="background:#8e5bd1"></i>Zara-waakdienst · '+WD_ZPOOL.length+' monteurs</div><p class="wd-uitleg" style="margin:0 0 8px">Per locatie waar de monteur werkt, op volgorde van de vaste koppels: zo vormt het ritme een trap. Twee monteurs per week, één uit poule Zara Amsterdam en één uit poule overige; elk koppel draait om de 8 weken (doel ca. '+nl1(zdoel)+' per persoon per jaar). Een paarse streep buiten de trap is een ruil (regio-waakdienst) of een invaller.</p><div class="wd-scroll"><table class="wd-tbl"><thead><tr><th>Monteur</th><th>Woont</th><th>Diensten</th><th>Feestdagweken</th><th>Jaar</th></tr></thead><tbody>';
-  var nm=Object.assign({},WD_ZLOC,{ZOV:'Overig'});
-  Object.keys(nm).forEach(function(l){
-    var gr=wdZaTrap(WD_ZPOOL.filter(function(m){return wdZaLoc(m)===l;}));if(!gr.length)return;
+  h+='<div class="wd-card" style="margin-top:12px"><div class="wd-ct"><i class="wd-sw" style="background:#8e5bd1"></i>Zara-waakdienst · '+WD_ZPOOL.length+' monteurs</div><p class="wd-uitleg" style="margin:0 0 8px">Per groep, in de volgorde van het rooster van de Teamleider Zara (versie 5). Twee monteurs per week: één uit groep AZ (Amsterdam + Zwolle) en één uit groep RT (Rotterdam + Arnhem). Tot week 26 om de 5 weken, daarna vaste koppels om de 8 weken. Een paarse streep buiten de trap is een ruil (regio-waakdienst) of een invaller.</p><div class="wd-scroll"><table class="wd-tbl"><thead><tr><th>Monteur</th><th>Woont</th><th>Diensten</th><th>Feestdagweken</th><th>Jaar</th></tr></thead><tbody>';
+  var nm=WD_ZA_GNAAM;
+  ['AZ','RT'].forEach(function(l){
+    var gr=wdZaGrLeden(l);if(!gr.length)return;
     var som=0;gr.forEach(function(m){som+=zt[m.ini].n;});
     h+='<tr class="wd-grp"><td colspan="5" style="background:var(--surface-1);font-weight:600"><i class="wd-sw" style="background:#8e5bd1"></i>'+nm[l]+' · '+gr.length+' monteur'+(gr.length===1?'':'s')+' <span class="wd-mut" style="font-weight:400;margin-left:6px">samen '+som+' diensten</span></td></tr>';
     gr.forEach(function(m){var x=zt[m.ini];
