@@ -1295,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261208-zarav5'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261208-zarauitleg'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -6248,16 +6248,22 @@ function wdExcelMaak(){
     var u=wb.addWorksheet('Uitleg',{views:[{showGridLines:false}]});u.getColumn(1).width=6;u.getColumn(2).width=110;
     var ur=1;function zr(t,o){var c=u.getCell(ur,2);c.value=t;fnt(c,o);c.alignment={wrapText:true,vertical:'top'};ur++;}
     zr('Zara-waakdienst '+jaren.join(' en '),{bold:true,size:16,kl:'1F3864'});
-    zr('Export uit de Capaciteitsplanning-tool op '+dd(new Date())+' voor Teamleider Zara. Alleen de Zara-waakdienst.',{italic:true,kl:'595959'});ur++;
-    zr('Tabbladen',{bold:true,size:12,kl:'1F3864'});
-    ['Jaarrooster: per week wie de Zara-waakdienst draait, met feestdagen.','Ritme: per monteur, geordend per groep (AZ en RT), in welke weken hij dienst heeft (Za) en hoeveel diensten in totaal.','Per monteur: alle diensten van één monteur onder elkaar.'].forEach(function(t){zr(t);});ur++;
-    zr('Spelregels',{bold:true,size:12,kl:'1F3864'});
-    ['Rooster 2027 is een op een overgenomen uit Zara waakdienst 2027 versie 5 van de Teamleider Zara.',
-     'Twee groepen: groep AZ (Zara Amsterdam + Zara Zwolle) en groep RT (Zara Rotterdam + Zara Arnhem). Elke week draait er één monteur uit elke groep, dus twee monteurs per week. John Mak (JOMA02) en Aslan Ergul (ASER01) zitten in groep RT.',
-     'Week 1 (vr 1 t/m do 7 jan): alleen RESO02. Week 2 t/m 25: vijf monteurs per groep, vaste koppels om de 5 weken: '+wdZaKopTxt(2,7)+'.',
-     'Vanaf week 26 (Q3): acht monteurs per groep, vaste koppels om de 8 weken: '+WD_ZA_KOPPELS.map(function(q){return q.join(' + ');}).join(', ')+'.',
-     'Nieuw in de Zara-waakdienst vanaf: JOMA02 week 26, ADKH01 week 27, ERMI03 week 28, MAKH02 week 29, ASER01 week 32, LAHA02 week 33. Daardoor draaien RESO02 en ARBR01 in 2027 9 diensten, de anderen 8 en de nieuwe monteurs 3 of 4 (week 1 van 2028 telt mee voor 2028).',
-     'Een waakweek loopt van vrijdagavond 19:00 tot vrijdagochtend 07:00. Ruilen kan in de tool; het blijft binnen dezelfde groep.'].forEach(function(t){zr(t);});
+    zr('Gemaakt op '+dd(new Date())+'.',{italic:true,kl:'595959'});ur++;
+    zr('Hoe werkt het?',{bold:true,size:12,kl:'1F3864'});
+    ['• Elke week hebben 2 monteurs Zara-waakdienst: 1 uit groep AZ en 1 uit groep RT.',
+     '• Groep AZ = Zara Amsterdam en Zara Zwolle. Groep RT = Zara Rotterdam en Zara Arnhem.',
+     '• Een waakweek loopt van vrijdagavond 19:00 tot de vrijdagochtend erna 07:00.',
+     '• Je draait steeds samen met dezelfde collega uit de andere groep. Vanaf week 26 krijg je een nieuwe vaste collega.',
+     '• Week 2 t/m 25 (januari tot eind juni): je hebt om de 5 weken dienst.',
+     '• Vanaf week 26 (eind juni): je hebt om de 8 weken dienst, omdat er dan meer collega\'s meedraaien.',
+     '• Week 1 (1 t/m 7 januari) heeft alleen RESO02 dienst.',
+     '• Nieuwe collega\'s draaien mee vanaf hun startweek. Daarom hebben zij minder diensten.'].forEach(function(t){zr(t);});ur++;
+    zr('Wat staat waar?',{bold:true,size:12,kl:'1F3864'});
+    ['• Jaarrooster: per week wie dienst heeft. Grijs = week met een feestdag.',
+     '• Ritme: per monteur in welke weken je dienst hebt (Za) en hoeveel diensten je hebt.',
+     '• Per monteur: al jouw diensten onder elkaar, met de datums.'].forEach(function(t){zr(t);});ur++;
+    zr('Kun je niet?',{bold:true,size:12,kl:'1F3864'});
+    ['• Zoek een collega uit jouw eigen groep die wil ruilen en geef het door aan je teamleider.'].forEach(function(t){zr(t);});
     var zj=wb.addWorksheet('Jaarrooster',{views:[{state:'frozen',ySplit:3,showGridLines:false}]});
     var zjc=zj.getCell(1,1);zjc.value='Zara-waakdienst jaarrooster '+jaren.join(' en ');fnt(zjc,{bold:true,size:14,kl:'1F3864'});
     kop(zj,3,['Week','Van (vr)','T/m (do)','Feestdag','Groep AZ (Amsterdam + Zwolle)','Woont','Groep RT (Rotterdam + Arnhem)','Woont'],ZK);[7,13,13,26,24,18,24,18].forEach(function(w,i){zj.getColumn(i+1).width=w;});
