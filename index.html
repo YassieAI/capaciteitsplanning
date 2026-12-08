@@ -1295,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261208-zararegio'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261208-zarameer'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -6249,13 +6249,15 @@ function wdExcelMaak(){
     var ur=1;function zr(t,o){var c=u.getCell(ur,2);c.value=t;fnt(c,o);c.alignment={wrapText:true,vertical:'top'};ur++;}
     zr('Zara-waakdienst '+jaren.join(' en '),{bold:true,size:16,kl:'1F3864'});
     zr('Export uit de Capaciteitsplanning-tool op '+dd(new Date())+'.',{italic:true,kl:'595959'});ur++;
-    zr('Het ritme in 4 regels',{bold:true,size:12,kl:'1F3864'});
-    ['1. Twee groepen: groep AZ (Zara Amsterdam en Zara Zwolle) en groep RT (Zara Rotterdam en Zara Arnhem). Elke week draait er één monteur uit elke groep.',
+    zr('Het ritme in 6 regels',{bold:true,size:12,kl:'1F3864'});
+    ['1. Twee groepen: groep AZ (Zara Amsterdam en Zara Zwolle) en groep RT (Zara Rotterdam en Zara Arnhem). Elke week draait er één monteur uit elke groep. John Mak (JOMA02) en Aslan Ergul (ASER01) zitten in groep RT.',
      '2. Per groep een vaste volgorde. Elke week is de volgende monteur aan de beurt; na de laatste begint de eerste weer. Het ritme loopt door over de jaarwisseling.',
-     '3. Je draait steeds samen met dezelfde collega uit de andere groep (vast koppel).',
-     '4. Nieuwe collega\'s draaien mee vanaf hun startweek. Daardoor hebben zij dit jaar minder diensten.'].forEach(function(t){zr(t);});ur++;
+     '3. Je draait steeds samen met dezelfde collega uit de andere groep (vast koppel). Zo staat er altijd iemand van een andere locatie naast je.',
+     '4. Tussen twee waakweken zitten altijd minimaal 4 weken. Als er meer collega\'s meedraaien, wordt dat langer.',
+     '5. Nieuwe collega\'s draaien mee vanaf hun startweek. Daardoor hebben zij dit jaar minder diensten en schuift het ritme één keer op.',
+     '6. Kun je een week niet? Ruil met een collega uit je eigen groep en geef het door aan je teamleider. De teamleider zet de ruil in de tool.'].forEach(function(t){zr(t);});ur++;
     zr('Diensten per week',{bold:true,size:12,kl:'1F3864'});
-    zr('Een waakweek loopt van vrijdagavond 19:00 tot vrijdagochtend 07:00. Per week zijn er twee Zara-monteurs: één uit groep AZ en één uit groep RT.');ur++;
+    zr('Een waakweek loopt van vrijdagavond 19:00 tot vrijdagochtend 07:00. Per week zijn er twee Zara-monteurs: één uit groep AZ en één uit groep RT. Samen vangen jullie de Zara-locaties op (Amsterdam, Zwolle, Rotterdam en Arnhem).');ur++;
     zr('Legenda',{bold:true,size:12,kl:'1F3864'});
     (function(){var c=u.getCell(ur,1);c.value='Za';vul(c,'8E5BD1');fnt(c,{bold:true,kl:'FFFFFF'});c.alignment={horizontal:'center'};zr('Zara-waakdienst');
       c=u.getCell(ur,1);c.value='Za';vul(c,'7F7F7F');fnt(c,{bold:true,kl:'FFFFFF'});c.alignment={horizontal:'center'};zr('Week met een feestdag');})();
