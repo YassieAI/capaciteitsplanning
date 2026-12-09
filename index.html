@@ -1295,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261208-bjeujoni'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261209-bel'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -1647,6 +1647,7 @@ function setCtrls(){
     '<button data-tl="schuif" class="'+(tlMode==='schuif'?'active':'')+'">Schuifbord</button>'+
     '<button data-tl="grafiek" class="'+(tlMode==='grafiek'?'active':'')+'">Grafiek</button>'+
     (role==='TT'?'':'<button data-tl="waak" class="'+(tlMode==='waak'?'active':'')+'">Waakdienst</button>')+
+    '<button data-tl="mijn" class="'+(tlMode==='mijn'?'active':'')+'">Mijn voorstellen</button>'+
     (wdBeheerMag()?'<div class="znavlab">Beheer</div><button data-tl="beheer" class="'+(tlMode==='beheer'?'active':'')+'">Monteurs beheren</button>':'');
     vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;tlMode=b.dataset.tl;if(tlMode==='week'){weekStart=curDay>=7?7:0;rMode='maand';rMaandOff=0;weekSel=[];}setCtrls();render();};});
   } else if(role==='UV'){vt.classList.remove('hidden');vt.innerHTML=
@@ -2453,6 +2454,7 @@ function render(){
   }
   else if((role==='TZ'||role==='TT'||role==='TN'||role==='TS')&&tlMode==='grafiek') v.innerHTML=viewManagerG();
   else if((role==='TZ'||role==='TN'||role==='TS')&&tlMode==='beheer') v.innerHTML='<h2>Monteurs beheren</h2>'+wdBeheerView();
+  else if((role==='TZ'||role==='TT'||role==='TN'||role==='TS')&&tlMode==='mijn') v.innerHTML=viewMijn();
   else if(role==='TZ') v.innerHTML=(tlMode==='waak'?viewWaak():tlMode==='schuif'?viewBoard():(tlMode==='week'?'':'')+(tlMode==='week'?viewWeek():wdTeamBanner()+viewTeam()));
   else if(role==='TT'){if(tlMode==='waak')tlMode='dag';v.innerHTML=(tlMode==='schuif'?viewBoard():(tlMode==='week'?viewWeek():viewTeam()));}
   else if(role==='TN') v.innerHTML=(tlMode==='waak'?viewWaak():tlMode==='schuif'?viewBoard():(tlMode==='week'?'':'')+(tlMode==='week'?viewWeek():wdTeamBanner()+viewBuitenTeam('Noord')));
@@ -2477,7 +2479,7 @@ function render(){
     document.querySelectorAll('[data-uvmd]').forEach(function(b){b.onclick=function(){var d=+b.dataset.uvmd;uvMaandOff=d===0?0:uvMaandOff+d;render();};});
     var z=document.getElementById('uvZoek');if(z){z.oninput=function(){var q=z.value.toLowerCase().trim();document.querySelectorAll('.uv-kies').forEach(function(b){b.style.display=!q||b.dataset.zoek.indexOf(q)>=0?'':'none';});document.querySelectorAll('.uv-grp').forEach(function(g){g.style.display=[].some.call(g.querySelectorAll('.uv-kies'),function(b){return b.style.display!=='none';})?'':'none';});};}
   }
-  if(role==='TZ'||role==='TT'||role==='TN'||role==='TS'){if(tlMode==='grafiek'){wireManagerG();}else if(tlMode==='waak'){wireWaak();}else if(tlMode==='schuif'){wireBoard();}else if(tlMode==='week'){wireWeek();}else{wireTeam();wireWdBanner();}}
+  if(role==='TZ'||role==='TT'||role==='TN'||role==='TS'){if(tlMode==='mijn'){wireMijn();}else if(tlMode==='grafiek'){wireManagerG();}else if(tlMode==='waak'){wireWaak();}else if(tlMode==='schuif'){wireBoard();}else if(tlMode==='week'){wireWeek();}else{wireTeam();wireWdBanner();}}
   if(role==='RD'&&boardView==='waak') wireWaak();
   if(role==='RD'&&boardView==='log') wireLog();
   document.getElementById('foot').innerHTML='Regio-monteurs: IFS-code + woonplaats · Zara/Techno nog demo-codes · pincodes zijn demo.';
@@ -9174,6 +9176,118 @@ document.addEventListener('DOMContentLoaded',function(){
   zijBij();
   if(window.MutationObserver){var mo=new MutationObserver(function(){zijBij();});var vt0=document.getElementById('viewToggle');if(vt0)mo.observe(vt0,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});if(r)mo.observe(r,{childList:true,characterData:true,subtree:true});}
   setInterval(zijBij,2000);
+});
+</script>
+<script>
+/* ---------- Mijn voorstellen (teamleiders) + belletje met meldingen ----------
+   Alles komt uit stuur_voorstellen: voorstellen (door = rol), status open/doorgevoerd/gesloten/ingetrokken,
+   en het wijzigingslog (doel 'log|tijd|soort|waar|wat'). Wat je al gezien hebt onthoudt deze browser per rol. */
+var MIJN_RIJEN=null, MIJN_BEZIG=false, MIJN_STAT='alles', MIJN_NIEUW=null;
+function isTLrol(){return role==='TZ'||role==='TT'||role==='TN'||role==='TS';}
+function mijnNaam(){var r=ROLES.filter(function(x){return x.id===role;})[0];return r?r.naam:'';}
+function mijnSoortOk(d){d=String(d);return d.indexOf('log|')!==0&&d.indexOf('ifs|')!==0&&d.indexOf('wd:f')!==0&&d.indexOf('wd:u')!==0&&d.indexOf('wd:vast')!==0&&d.indexOf('wd:x')!==0;}
+async function mijnLaad(){if(MIJN_BEZIG)return;MIJN_BEZIG=true;
+  try{if(sb){var r=await sb.from('stuur_voorstellen').select('id,monteur,datum,doel,door,status').eq('door',mijnNaam()).order('id',{ascending:false}).limit(300);
+      MIJN_RIJEN=(r.data||[]).filter(function(x){return mijnSoortOk(x.doel);});}
+    else MIJN_RIJEN=[];}catch(e){MIJN_RIJEN=[];}
+  MIJN_BEZIG=false;if(isTLrol()&&tlMode==='mijn')render();}
+function mijnLokaal(){ // voorstellen uit deze sessie die (nog) niet uit de database komen
+  var n=mijnNaam(),L=[];
+  (proposals||[]).forEach(function(p){if(p.by===n){var m=M.filter(function(x){return x.id===p.mid;})[0];L.push({id:p.id,monteur:m?m.naam:'',datum:isoOf(p.day),doel:p.tgt,door:n,status:'open'});}});
+  return L;}
+function mijnRijen(){var db=MIJN_RIJEN||[],ids={};db.forEach(function(x){ids[x.id]=1;});return mijnLokaal().filter(function(x){return !ids[x.id];}).concat(db);}
+function mijnStatus(x){
+  if(x.status==='open')return {k:'open',t:'Open',c:'b-warn',u:'Wacht op Manager R / D'};
+  if(x.status==='gesloten')return {k:'gesloten',t:'Afgewezen',c:'b-risk',u:'Afgewezen door Manager R / D'};
+  if(x.status==='ingetrokken')return {k:'ingetrokken',t:'Ingetrokken',c:'b-ruim',u:'Teruggedraaid'};
+  if(String(x.doel).indexOf('wd:')===0)return {k:'doorgevoerd',t:'Doorgevoerd',c:'b-ok',u:'Direct doorgevoerd (waakdienst)'};
+  return {k:'doorgevoerd',t:'Geaccepteerd',c:'b-ok',u:'Geaccepteerd door Manager R / D'};}
+function mijnTekst(x){try{return gewTekst(x);}catch(e){return String(x.doel);}}
+function viewMijn(){
+  if(MIJN_RIJEN===null)mijnLaad();
+  var alle=mijnRijen(),tel={open:0,doorgevoerd:0,gesloten:0,ingetrokken:0};alle.forEach(function(x){tel[mijnStatus(x).k]++;});
+  var b=function(k,t){return '<button class="'+(MIJN_STAT===k?'active':'')+'" data-mijn="'+k+'">'+t+'</button>';};
+  var h='<h2>Mijn voorstellen</h2><p class="sub">Alles wat jij ('+esc(mijnNaam())+') hebt ingediend: schuifbord, dienstwijzigingen en waakdienst. Je ziet of Manager R / D het heeft geaccepteerd of afgewezen.</p>';
+  h+='<div class="ctrl" style="margin-bottom:12px;flex-wrap:wrap">'+b('alles','Alles ('+alle.length+')')+b('open','Open ('+tel.open+')')+b('doorgevoerd','Geaccepteerd ('+tel.doorgevoerd+')')+b('gesloten','Afgewezen ('+tel.gesloten+')')+(tel.ingetrokken?b('ingetrokken','Ingetrokken ('+tel.ingetrokken+')'):'')+'<button data-mijn="ververs">Ververs</button></div>';
+  if(MIJN_RIJEN===null&&!alle.length)return h+'<div class="sub">Laden…</div>';
+  var rij=alle.filter(function(x){return MIJN_STAT==='alles'||mijnStatus(x).k===MIJN_STAT;});
+  if(!rij.length)return h+'<div class="wd-card rleeg"><b>Nog niets hier</b><span>'+(MIJN_STAT==='alles'?'Je hebt nog geen voorstellen ingediend.':'Geen voorstellen met deze status.')+'</span></div>';
+  var nieuw=MIJN_NIEUW||belNieuwIds();
+  h+='<div class="wd-scroll"><table class="wd-tbl"><thead><tr><th>Datum</th><th>Voorstel</th><th>Status</th><th>Uitkomst</th></tr></thead><tbody>';
+  rij.forEach(function(x){var s=mijnStatus(x);h+='<tr'+(nieuw[x.id]?' style="background:#fff8e1"':'')+'><td style="white-space:nowrap">'+esc(x.datum||'')+'</td><td>'+esc(mijnTekst(x))+(nieuw[x.id]?' <span class="badge b-warn">nieuw</span>':'')+'</td><td><span class="badge '+s.c+'">'+s.t+'</span></td><td class="sub" style="margin:0">'+s.u+'</td></tr>';});
+  return h+'</tbody></table></div>';}
+function wireMijn(){document.querySelectorAll('[data-mijn]').forEach(function(b){b.onclick=function(){var k=b.dataset.mijn;if(k==='ververs'){MIJN_RIJEN=null;belLaad(true);}else MIJN_STAT=k;render();};});
+  if(!MIJN_NIEUW&&BEL_RIJEN)MIJN_NIEUW=belNieuwIds();belGezienStatus();} // wie het tabje opent, heeft de uitkomsten gezien
+
+/* ---- belletje ---- */
+var BEL_RIJEN=null, BEL_BEZIG=false, BEL_OPEN=false, BEL_TIMER=null;
+function belMag(){return role==='RD'||isTLrol();}
+function belSleutel(){return 'cpBel_'+role;}
+function belStore(){try{var s=JSON.parse(localStorage.getItem(belSleutel())||'null');if(s&&s.st)return s;}catch(e){}return null;}
+function belBewaar(s){try{localStorage.setItem(belSleutel(),JSON.stringify(s));}catch(e){}}
+async function belLaad(stil){if(!sb||BEL_BEZIG||!belMag())return;BEL_BEZIG=true;
+  try{var r=await sb.from('stuur_voorstellen').select('id,monteur,datum,doel,door,status').order('id',{ascending:false}).limit(400);
+    BEL_RIJEN=r.data||[];}catch(e){}
+  BEL_BEZIG=false;if(MIJN_RIJEN!==null&&isTLrol()&&BEL_RIJEN){var n=mijnNaam();var mijn=BEL_RIJEN.filter(function(x){return x.door===n&&mijnSoortOk(x.doel);}),ids={};mijn.forEach(function(x){ids[x.id]=1;});MIJN_RIJEN=mijn.concat((MIJN_RIJEN||[]).filter(function(x){return !ids[x.id];}));}
+  belInit();belTeken();if(!stil&&isTLrol()&&tlMode==='mijn')render();}
+function belInit(){ // eerste keer: alles wat er al is telt als gezien, wijzigingen van de laatste 7 dagen niet
+  if(belStore()||!BEL_RIJEN)return;var st={};belMijnUitkomsten().forEach(function(x){st[x.id]=x.status;});
+  belBewaar({t:new Date(Date.now()-7*864e5).toISOString(),st:st});}
+function belMijnUitkomsten(){var n=mijnNaam();return (BEL_RIJEN||[]).filter(function(x){return isTLrol()&&x.door===n&&mijnSoortOk(x.doel)&&(x.status==='doorgevoerd'||x.status==='gesloten')&&String(x.doel).indexOf('wd:')!==0;});}
+function belItems(){var s=belStore()||{t:new Date().toISOString(),st:{}},n=mijnNaam(),L=[];if(!BEL_RIJEN)return L;
+  belMijnUitkomsten().forEach(function(x){if(s.st[x.id]===x.status)return;var ok=x.status==='doorgevoerd';
+    L.push({id:'p'+x.id,pid:x.id,soort:ok?'ok':'nee',kop:ok?'Voorstel geaccepteerd':'Voorstel afgewezen',tekst:mijnTekst(x),wie:'Manager R / D',t:'',ga:'mijn'});});
+  if(role==='RD')BEL_RIJEN.forEach(function(x){if(x.status!=='open'||!mijnSoortOk(x.doel)||x.door===n||s.st[x.id]==='open')return;
+    L.push({id:'p'+x.id,pid:x.id,soort:'nieuw',kop:'Nieuw voorstel',tekst:mijnTekst(x),wie:x.door,t:'',ga:'voorstellen'});});
+  BEL_RIJEN.forEach(function(x){var d=String(x.doel);if(d.indexOf('log|')!==0||x.door===n)return;var p=d.split('|');if(!(p[1]>s.t))return;
+    if(isTLrol()&&p[2]==='Voorstel')return; // uitkomsten van voorstellen staan er al apart in
+    L.push({id:'l'+x.id,soort:'wijz',kop:p[2]||'Wijziging',tekst:p.slice(4).join('|').replace(/; raw: .*$/,''),waar:p[3],wie:x.door,t:p[1],ga:role==='RD'?'log':''});});
+  return L;}
+function belNieuwIds(){var o={};belItems().forEach(function(i){if(i.pid)o[i.pid]=1;});return o;}
+function belGezienStatus(){var s=belStore();if(!s||!BEL_RIJEN)return;belMijnUitkomsten().forEach(function(x){s.st[x.id]=x.status;});belBewaar(s);belTeken();}
+function belAllesGelezen(){var s=belStore()||{st:{}};(BEL_RIJEN||[]).forEach(function(x){if(mijnSoortOk(x.doel)&&x.status!=='ingetrokken')s.st[x.id]=x.status;});
+  var mx=s.t||'';(BEL_RIJEN||[]).forEach(function(x){var p=String(x.doel).split('|');if(p[0]==='log'&&p[1]>mx)mx=p[1];});s.t=mx>new Date().toISOString()?mx:new Date().toISOString();belBewaar(s);belTeken();}
+function belTijd(t){if(!t)return '';var d=new Date(t),nu=new Date(),m=Math.round((nu-d)/6e4);if(m<1)return 'net';if(m<60)return m+' min geleden';if(m<24*60)return Math.round(m/60)+' uur geleden';
+  return d.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function belTeken(){var b=document.getElementById('zBel');if(!b)return;b.style.display=belMag()?'':'none';if(!belMag()){belSluit();return;}
+  var n=belItems().length,c=b.querySelector('.zbn');c.textContent=n>99?'99+':n;c.style.display=n?'':'none';b.title=n?n+' nieuwe melding'+(n===1?'':'en'):'Geen nieuwe meldingen';
+  if(BEL_OPEN)belPaneel();}
+function belPaneel(){var p=document.getElementById('zBelP');if(!p){p=document.createElement('div');p.id='zBelP';document.body.appendChild(p);}
+  var L=belItems(),kl={ok:'#1a7f4b',nee:'#c0392b',nieuw:'#b45309',wijz:'#2f6fd0'},ic={ok:'✓',nee:'✕',nieuw:'!',wijz:'✎'};
+  var h='<div class="zbk"><b>Meldingen</b>'+(L.length?'<button class="linkbtn" data-bel="alles">Alles gelezen</button>':'')+'</div>';
+  if(BEL_RIJEN===null)h+='<div class="zbl">Laden…</div>';
+  else if(!L.length)h+='<div class="zbl">Geen nieuwe meldingen. Je bent bij.</div>';
+  else{h+='<div class="zbs">';L.slice(0,40).forEach(function(i){h+='<button class="zbi" data-belga="'+i.id+'"><i style="background:'+kl[i.soort]+'">'+ic[i.soort]+'</i><span><b>'+esc(i.kop)+'</b><span>'+esc(i.tekst)+'</span><small>'+esc(i.wie||'')+(i.waar?' · '+esc(i.waar):'')+(i.t?' · '+belTijd(i.t):'')+'</small></span></button>';});
+    if(L.length>40)h+='<div class="zbl">En nog '+(L.length-40)+' meer.</div>';h+='</div>';}
+  h+='<div class="zbv">'+(isTLrol()?'<button class="linkbtn" data-bel="mijn">Naar Mijn voorstellen</button>':'<button class="linkbtn" data-bel="voorstellen">Naar Te bespreken</button><button class="linkbtn" data-bel="log">Naar Wijzigingen</button>')+'</div>';
+  p.innerHTML=h;p.style.display='block';
+  p.querySelectorAll('[data-bel]').forEach(function(x){x.onclick=function(){var k=x.dataset.bel;if(k==='alles'){belAllesGelezen();return;}belGa(k);};});
+  p.querySelectorAll('[data-belga]').forEach(function(x){x.onclick=function(){var it=L.filter(function(i){return i.id===x.dataset.belga;})[0];if(!it)return;var s=belStore()||{t:'',st:{}};
+    if(it.pid){var row=(BEL_RIJEN||[]).filter(function(r){return r.id===it.pid;})[0];if(row)s.st[row.id]=row.status;}
+    belBewaar(s);belGa(it.ga);};});}
+function belGa(k){belSluit();if(!k){belTeken();return;}startOn=false;if(isTLrol()){if(k==='mijn'){tlMode='mijn';MIJN_STAT='alles';}}else if(role==='RD'){LOG_FOCUS=null;boardView=k;if(k==='log')LOG_RIJEN=null;}setCtrls();render();belTeken();}
+function belSluit(){BEL_OPEN=false;var p=document.getElementById('zBelP');if(p)p.style.display='none';}
+document.addEventListener('DOMContentLoaded',function(){
+  var st=document.createElement('style');st.textContent=
+   '#zBel{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid #dbe5ec;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:10px;flex:0 0 auto;color:#10344a}'+
+   '#zBel:hover{background:#f2f7fa}#zBel svg{width:19px;height:19px}'+
+   '#zBel .zbn{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d64545;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}'+
+   '#zBelP{display:none;position:fixed;z-index:210;top:70px;right:20px;width:380px;max-width:calc(100vw - 32px);max-height:70vh;overflow:hidden;flex-direction:column;background:#fff;border:1px solid #dbe5ec;border-radius:14px;box-shadow:0 18px 48px rgba(3,30,46,.22);font-size:13px}'+
+   '#zBelP .zbk{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #edf2f5}#zBelP .zbk b{font-size:14px;color:#10344a}'+
+   '#zBelP .zbs{max-height:calc(70vh - 100px);overflow-y:auto}'+
+   '#zBelP .zbi{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f1f4f6;padding:10px 14px;cursor:pointer;border-radius:0}#zBelP .zbi:hover{background:#f5f9fb}'+
+   '#zBelP .zbi>i{flex:0 0 24px;height:24px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}'+
+   '#zBelP .zbi>span{display:flex;flex-direction:column;gap:2px;min-width:0}#zBelP .zbi b{color:#10344a}#zBelP .zbi span span{color:#33485a;overflow-wrap:anywhere}#zBelP .zbi small{color:#7b8d99;font-size:11.5px}'+
+   '#zBelP .zbl{padding:16px 14px;color:#6d8290}#zBelP .zbv{display:flex;gap:14px;padding:10px 14px;border-top:1px solid #edf2f5}';
+  document.head.appendChild(st);
+  var hb=document.querySelector('header.bar');if(!hb)return;
+  var b=document.createElement('button');b.id='zBel';b.type='button';b.setAttribute('aria-label','Meldingen');b.style.display='none';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="zbn" style="display:none">0</span>';
+  var kp=document.getElementById('zijKop');if(kp&&kp.nextSibling)hb.insertBefore(b,kp.nextSibling);else hb.appendChild(b);
+  b.onclick=function(e){e.stopPropagation();if(BEL_OPEN){belSluit();return;}BEL_OPEN=true;belPaneel();belLaad(true);};
+  document.addEventListener('click',function(e){var p=document.getElementById('zBelP');if(BEL_OPEN&&p&&!p.contains(e.target)&&e.target!==b)belSluit();});
+  var laatsteRol=null;setInterval(function(){if(role!==laatsteRol){laatsteRol=role;BEL_RIJEN=null;MIJN_RIJEN=null;MIJN_STAT='alles';belSluit();if(belMag())setTimeout(function(){belLaad(true);},1500);}if(!(isTLrol()&&tlMode==='mijn'&&!startOn))MIJN_NIEUW=null;belTeken();},1000);
+  setInterval(function(){if(belMag()&&!document.hidden)belLaad(true);},60000);
 });
 </script>
 </body>
