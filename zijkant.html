@@ -1295,7 +1295,7 @@ body.zij #view:has(svg[aria-label^="Capaciteit"]){max-width:1240px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
-var APP_V='20261209-bel'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
+var APP_V='20261209-rapp'; // versie: verhoog bij elke wijziging, dan laadt een oude (gecachte) pagina zichzelf opnieuw
 (function(){if(location.protocol==='file:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){var k='appv_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}}).catch(function(){});}catch(e){}})();
 /* ---------- data ---------- */
 var WOON={
@@ -1626,7 +1626,7 @@ function setCtrls(){
     var openCount=proposals.filter(function(p){return p.status==='open';}).length+wdOpenAantal();
     vt.classList.remove('hidden');vt.innerHTML=
       '<button data-start="1">Start</button>'+
-      '<button data-v="grafiek" class="'+(boardView==='grafiek'?'active':'')+'">Grafiek</button>'+
+      '<button data-v="grafiek" class="'+(boardView==='grafiek'?'active':'')+'">Rapportages</button>'+
       '<button data-v="heat" class="'+(boardView==='heat'?'active':'')+'">Heatmap</button>'+
       '<button data-v="week" class="'+(boardView==='week'?'active':'')+'">Rooster</button>'+
       '<button data-v="bord" class="'+(boardView==='bord'?'active':'')+'">Schuifbord</button>'+
@@ -1645,7 +1645,7 @@ function setCtrls(){
     '<button data-tl="dag" class="'+(tlMode==='dag'?'active':'')+'">Dag</button>'+
     '<button data-tl="week" class="'+(tlMode==='week'?'active':'')+'">Rooster</button>'+
     '<button data-tl="schuif" class="'+(tlMode==='schuif'?'active':'')+'">Schuifbord</button>'+
-    '<button data-tl="grafiek" class="'+(tlMode==='grafiek'?'active':'')+'">Grafiek</button>'+
+    '<button data-tl="grafiek" class="'+(tlMode==='grafiek'?'active':'')+'">Rapportages</button>'+
     (role==='TT'?'':'<button data-tl="waak" class="'+(tlMode==='waak'?'active':'')+'">Waakdienst</button>')+
     '<button data-tl="mijn" class="'+(tlMode==='mijn'?'active':'')+'">Mijn voorstellen</button>'+
     (wdBeheerMag()?'<div class="znavlab">Beheer</div><button data-tl="beheer" class="'+(tlMode==='beheer'?'active':'')+'">Monteurs beheren</button>':'');
@@ -1653,7 +1653,7 @@ function setCtrls(){
   } else if(role==='UV'){vt.classList.remove('hidden');vt.innerHTML=
     '<button data-start="1">Start</button><button data-uv="rooster">Mijn rooster</button>';
     vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.start){startOn=true;setCtrls();render();return;}startOn=false;uvView=b.dataset.uv;setCtrls();render();};});
-  } else if(role==='PL'){vt.classList.remove('hidden');vt.innerHTML='<button data-start="1">Start</button>'+'<button data-pl="besch">Beschikbaar</button>'+(plNacht?'<button data-pl="grafiek">Grafiek</button><button data-pl="week">Rooster</button>':'<button data-pl="heat">Heatmap</button>')+'<button data-pl="taken">Taken IFS'+ifsBadge()+'</button>';
+  } else if(role==='PL'){vt.classList.remove('hidden');vt.innerHTML='<button data-start="1">Start</button>'+'<button data-pl="besch">Beschikbaar</button>'+(plNacht?'<button data-pl="grafiek">Rapportages</button><button data-pl="week">Rooster</button>':'<button data-pl="heat">Heatmap</button>')+'<button data-pl="taken">Taken IFS'+ifsBadge()+'</button>';
     vt.querySelectorAll('button').forEach(function(b){b.onclick=function(){startOn=!b.dataset.start?false:true;if(b.dataset.pl){plView=b.dataset.pl;if(plView==='week'){weekStart=curDay>=7?7:0;rMode='maand';rMaandOff=0;}}editCell=null;editCells=[];mSel=[];setCtrls();render();};});
   } else {vt.classList.add('hidden');vt.innerHTML='';}
   if(vt&&role){var allen=vt.querySelectorAll('button');
@@ -3452,14 +3452,7 @@ function viewBoard(){
           '<button class="acc" '+act+'="'+s.m.id+'|'+primaryTarget(c,curDay)+'" style="margin-top:8px">'+(decide?'Accepteer':'Stel voor')+'</button></div>';});
       html+='</div>';});
   }
-  if(isTL()){
-    var mineP=proposals.filter(function(p){return p.status==='open';});
-    html+='<h2>Agendapunten (te bespreken)</h2><p class="sub" style="margin-top:-4px">Je ziet ook de punten van de andere teamleiders. Alleen je eigen punten kun je intrekken.</p>';
-    if(!mineP.length)html+='<div class="empty">Er staan geen open agendapunten.</div>';
-    mineP.forEach(function(p){var m=M.filter(function(x){return x.id===p.mid;})[0];
-      html+='<div class="sugg" style="margin-top:8px"><div class="r1"><span class="nm">'+m.ini+' → '+propNaam(p)+'</span>'+agKnop(p)+'</div><div class="meta"><span>'+dLabel(p.day)+'</span><span>'+agVan(p)+'</span></div></div>';
-    });
-  }
+  // teamleiders: geen agendapunten op het schuifbord (staan in Mijn voorstellen)
   return html;
 }
 function canDropFor(mid,day,col){
@@ -8889,13 +8882,13 @@ function viewStart(){
   if(role==='TZ'||role==='TT'||role==='TN'||role==='TS')h+=gewBlok(rolN);
   if(role==='PL'){if(LOG_RIJEN===null)logLaad();if(IFS_KLAAR===null)ifsLaad();var nOpen=ifsTaken().filter(function(r){return !IFS_KLAAR[r.id];}).length;h+='<div class="wd-card" style="margin-bottom:12px"><div class="wd-ct">Taken IFS Workbench</div><div class="wd-kv"><span>Nog aan te passen in IFS</span><b>'+(LOG_RIJEN===null||IFS_KLAAR===null?'…':nOpen)+'</b></div><button class="linkbtn" data-go="pl:taken" style="margin-top:6px">Naar de taken ›</button></div>';}
   // acties per rol
-  var acties={RD:[['rd:bord','Schuifbord'],['rd:voorstellen','Te bespreken'],['rd:week','Rooster'],['rd:grafiek','Grafiek'],['rd:waak','Waakdienst'],['rd:log','Wijzigingen']],
+  var acties={RD:[['rd:bord','Schuifbord'],['rd:voorstellen','Te bespreken'],['rd:week','Rooster'],['rd:grafiek','Rapportages'],['rd:waak','Waakdienst'],['rd:log','Wijzigingen']],
     G:[['g:dag','Dashboard'],['g:week','Week'],['g:kwartaal','Kwartaal'],['g:jaar','Jaar']],
     TZ:[['tl:dag','Mijn team vandaag'],['tl:week','Rooster'],['tl:schuif','Schuifbord'],['tl:waak','Waakdienst']],
     TT:[['tl:dag','Mijn team vandaag'],['tl:week','Rooster'],['tl:schuif','Schuifbord']],
     TN:[['tl:dag','Mijn team vandaag'],['tl:week','Rooster'],['tl:schuif','Schuifbord'],['tl:waak','Waakdienst']],
     TS:[['tl:dag','Mijn team vandaag'],['tl:week','Rooster'],['tl:schuif','Schuifbord'],['tl:waak','Waakdienst']],
-    PL:(plNacht?[['pl:besch','Beschikbaar'],['pl:grafiek','Grafiek'],['pl:week','Rooster'],['pl:taken','Taken IFS']]:[['pl:besch','Beschikbaar'],['pl:heat','Heatmap'],['pl:taken','Taken IFS']]),UV:[['uv:rooster','Mijn rooster']]}[role]||[];
+    PL:(plNacht?[['pl:besch','Beschikbaar'],['pl:grafiek','Rapportages'],['pl:week','Rooster'],['pl:taken','Taken IFS']]:[['pl:besch','Beschikbaar'],['pl:heat','Heatmap'],['pl:taken','Taken IFS']]),UV:[['uv:rooster','Mijn rooster']]}[role]||[];
   return h;
 }
 function wireStart(){
@@ -9269,7 +9262,7 @@ function belGa(k){belSluit();if(!k){belTeken();return;}startOn=false;if(isTLrol(
 function belSluit(){BEL_OPEN=false;var p=document.getElementById('zBelP');if(p)p.style.display='none';}
 document.addEventListener('DOMContentLoaded',function(){
   var st=document.createElement('style');st.textContent=
-   '#zBel{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid #dbe5ec;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:10px;flex:0 0 auto;color:#10344a}'+
+   '#zBel{position:absolute!important;top:16px;right:24px;z-index:5;width:40px;height:40px;border-radius:12px;border:1px solid #dbe5ec;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;color:#10344a}'+
    '#zBel:hover{background:#f2f7fa}#zBel svg{width:19px;height:19px}'+
    '#zBel .zbn{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d64545;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}'+
    '#zBelP{display:none;position:fixed;z-index:210;top:70px;right:20px;width:380px;max-width:calc(100vw - 32px);max-height:70vh;overflow:hidden;flex-direction:column;background:#fff;border:1px solid #dbe5ec;border-radius:14px;box-shadow:0 18px 48px rgba(3,30,46,.22);font-size:13px}'+
@@ -9280,7 +9273,7 @@ document.addEventListener('DOMContentLoaded',function(){
    '#zBelP .zbi>span{display:flex;flex-direction:column;gap:2px;min-width:0}#zBelP .zbi b{color:#10344a}#zBelP .zbi span span{color:#33485a;overflow-wrap:anywhere}#zBelP .zbi small{color:#7b8d99;font-size:11.5px}'+
    '#zBelP .zbl{padding:16px 14px;color:#6d8290}#zBelP .zbv{display:flex;gap:14px;padding:10px 14px;border-top:1px solid #edf2f5}';
   document.head.appendChild(st);
-  var hb=document.querySelector('header.bar');if(!hb)return;
+  var hb=document.querySelector('header.bar');if(!hb)return;if(getComputedStyle(hb).position==='static')hb.style.position='relative';
   var b=document.createElement('button');b.id='zBel';b.type='button';b.setAttribute('aria-label','Meldingen');b.style.display='none';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="zbn" style="display:none">0</span>';
   var kp=document.getElementById('zijKop');if(kp&&kp.nextSibling)hb.insertBefore(b,kp.nextSibling);else hb.appendChild(b);
